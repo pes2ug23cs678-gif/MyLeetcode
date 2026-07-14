@@ -1,0 +1,29 @@
+class Solution:
+    def fourSum(self, nums: List[int], target: int) -> List[List[int]]:
+        nums.sort()
+        Result = []
+        for a in range(len(nums) - 3):
+            A = nums[a]
+            if a > 0 and A == nums[a-1]:
+                continue
+            for b in range(a+1, len(nums) - 2):
+                B = nums[b]
+                if b > a + 1 and B == nums[b-1]:
+                    continue
+                c = b + 1
+                d = len(nums) -1
+                while c < d:
+                    total = A + B + nums[c] + nums[d]
+                    if total < target:
+                        c = c + 1
+                    elif total > target:
+                        d = d - 1
+                    else:
+                        Result.append([A, B, nums[c], nums[d]])
+                        c = c + 1
+                        d = d - 1
+                        while c < d and nums[c] == nums[c-1]:
+                            c = c + 1
+                        while c < d and nums[d] == nums[d+1]:
+                            d = d - 1
+        return Result
